@@ -1,0 +1,24 @@
+.DS_Store
+node_modules/
+dist/
+release/
+.cache/
+*.log
+*.tmp
+*.downloading
+
+# Local environment files
+.env
+.env.*
+
+# Large packaged artifacts should be uploaded through GitHub Releases.
+*.dmg
+*.exe
+*.rar
+*.zip
+*.blockmap
+
+# Project-local private/export folders from the development workspace.
+softcopyright/
+Win_HealthSurvey/
+github-public/

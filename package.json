@@ -1,0 +1,77 @@
+{
+  "name": "health-survey-pro",
+  "version": "2.0.0",
+  "description": "Desktop survey system for medical, health, and nutrition fieldwork",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron:dev": "vite build && electron .",
+    "electron:build": "cross-env NODE_ENV=production vite build && electron-builder",
+    "electron:build:mac-app": "cross-env NODE_ENV=production vite build && electron-builder --mac dir",
+    "electron:build:mac-zip": "cross-env NODE_ENV=production vite build && electron-builder --mac zip",
+    "electron:build:win-dir": "cross-env NODE_ENV=production vite build && electron-builder --win dir --x64",
+    "electron:build:win-setup": "cross-env NODE_ENV=production vite build && electron-builder --win nsis --x64"
+  },
+  "keywords": [
+    "medical-survey",
+    "nutrition-survey",
+    "electron",
+    "vue3",
+    "offline-data-entry"
+  ],
+  "author": "HealthSurvey Project",
+  "license": "MIT",
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.0.0",
+    "concurrently": "^9.2.1",
+    "cross-env": "^7.0.3",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.13.3",
+    "vite": "^4.0.0",
+    "wait-on": "^9.0.3"
+  },
+  "dependencies": {
+    "ant-design-vue": "^4.0.0",
+    "csv-parse": "^5.5.0",
+    "dayjs": "^1.11.0",
+    "iconv-lite": "^0.7.2",
+    "lucide-vue-next": "^0.577.0",
+    "papaparse": "^5.4.0",
+    "pinia": "^2.1.0",
+    "survey-core": "^1.9.0",
+    "survey-vue3-ui": "^1.9.0",
+    "vue": "^3.3.0",
+    "xlsx": "^0.18.5"
+  },
+  "build": {
+    "appId": "com.health.survey",
+    "productName": "HealthSurvey",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "food_composition.xlsx"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "src/assets/icon.png",
+      "artifactName": "${productName}-Setup.${ext}"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "src/assets/icon.png",
+      "artifactName": "${productName}-Mac.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "健康调查系统",
+      "deleteAppDataOnUninstall": true,
+      "allowElevation": true
+    }
+  }
+}
